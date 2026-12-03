@@ -3,6 +3,7 @@
 
     <application
         android:label="Reddit BigPicture"
+        android:icon="@mipmap/ic_launcher"
         android:allowBackup="false">
 
         <meta-data
