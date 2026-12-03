@@ -24,14 +24,12 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
         val pkg = lpparam.packageName
         if (pkg == "android" || pkg == "com.android.systemui" || pkg.contains("webview")) return
 
-        XposedBridge.log("RedditBigPicture: Hooked $pkg")
-
-        hookSetLargeIconBitmap(pkg)
-        hookSetLargeIconIcon(pkg)
+        hookSetLargeIconBitmap()
+        hookSetLargeIconIcon()
         hookBuilderBuild(pkg)
     }
 
-    private fun hookSetLargeIconBitmap(pkg: String) {
+    private fun hookSetLargeIconBitmap() {
         XposedHelpers.findAndHookMethod(
             Notification.Builder::class.java,
             "setLargeIcon",
@@ -43,7 +41,6 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
                         val bmp = param.args[0] as? Bitmap
                         if (bmp != null) {
                             originalIcons[builder] = bmp
-                            XposedBridge.log("RedditBigPicture [$pkg]: Captured original Bitmap ${bmp.width}x${bmp.height}")
                         } else {
                             originalIcons.remove(builder)
                         }
@@ -53,7 +50,7 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
         )
     }
 
-    private fun hookSetLargeIconIcon(pkg: String) {
+    private fun hookSetLargeIconIcon() {
         XposedHelpers.findAndHookMethod(
             Notification.Builder::class.java,
             "setLargeIcon",
@@ -67,11 +64,9 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
                             originalIcons.remove(builder)
                             return
                         }
-                        val context = getBuilderContext(builder)
-                        val bmp = extractBitmapFromIcon(icon, context)
+                        val bmp = extractBitmapFromIcon(icon, getBuilderContext(builder))
                         if (bmp != null) {
                             originalIcons[builder] = bmp
-                            XposedBridge.log("RedditBigPicture [$pkg]: Captured original Icon ${bmp.width}x${bmp.height}")
                         }
                     }
                 }
@@ -89,10 +84,8 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
                         val builder = param.thisObject as? Notification.Builder ?: return
                         val bmp = originalIcons.remove(builder) ?: return
 
-                        // Ignore tiny icons
                         if (bmp.width < 48 || bmp.height < 48) return
 
-                        // Skip group summary notifications
                         val currentNotif = runCatching {
                             XposedHelpers.getObjectField(builder, "mN") as? Notification
                         }.getOrNull()
@@ -100,7 +93,6 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
                             return
                         }
 
-                        // Skip if the app already set a BigPictureStyle
                         val currentStyle = runCatching {
                             XposedHelpers.getObjectField(builder, "mStyle")
                         }.getOrNull()
@@ -127,12 +119,9 @@ class RedditBigPictureHook : IXposedHookLoadPackage {
                         }
 
                         builder.setStyle(style)
-                        XposedBridge.log(
-                            "RedditBigPicture [$pkg]: Applied HD BigPictureStyle (${bmp.width}x${bmp.height})"
-                        )
+                        XposedBridge.log("BigPicture [$pkg]: ${bmp.width}x${bmp.height}")
                     } catch (t: Throwable) {
-                        XposedBridge.log("RedditBigPicture [$pkg]: Error in build() -> ${t.message}")
-                        XposedBridge.log(t)
+                        XposedBridge.log("BigPicture [$pkg] error: ${t.message}")
                     }
                 }
             }
