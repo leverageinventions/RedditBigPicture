@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.custom.redditbigpicture"
+    namespace = "com.leverageinventions.redditbigpicture"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.custom.redditbigpicture"
+        applicationId = "com.leverageinventions.redditbigpicture"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
