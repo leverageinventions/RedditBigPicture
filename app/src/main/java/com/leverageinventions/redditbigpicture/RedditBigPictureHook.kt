@@ -1,4 +1,4 @@
-package com.custom.redditbigpicture
+package com.leverageinventions.redditbigpicture
 
 import android.app.AndroidAppHelper
 import android.app.Notification
