@@ -1,0 +1,19 @@
+# Gradle & Build
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.ap_
+*.aab
+
+# Local & IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing keys (never commit)
+*.jks
+*.p12
+*.keystore
