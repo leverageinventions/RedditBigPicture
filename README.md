@@ -33,7 +33,7 @@ Many Android apps (such as **Reddit**) attach post or deal images only as a `lar
 
 ## Installation
 
-1. Download the latest APK from [Releases](https://www.google.com/search?q=..%2F..%2Freleases) (or from the **Actions** tab artifacts).
+1. Download the latest APK from [Releases](https://github.com/leverageinventions/RedditBigPicture/releases) (or from the **Actions** tab artifacts).
 2. Install the APK on your device.
 3. Open **Vector / LSPosed → Modules → Reddit BigPicture** and enable it.
 4. Select the target apps in the module scope (e.g., **Reddit** or any other app whose notification thumbnails don't expand).
@@ -49,4 +49,4 @@ gradle assembleDebug
 
 ## License
 
-Released under the [GPL-3.0 License](https://www.google.com/search?q=LICENSE).
+Released under the [GPL-3.0 License](https://github.com/leverageinventions/RedditBigPicture/blob/main/LICENSE).
