@@ -12,7 +12,7 @@
 
         <meta-data
             android:name="xposeddescription"
-            android:value="Promotes Reddit notification largeIcon images to BigPictureStyle" />
+            android:value="Promotes notification largeIcon thumbnails to full-resolution BigPictureStyle" />
 
         <meta-data
             android:name="xposedminversion"
